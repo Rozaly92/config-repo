@@ -11,14 +11,20 @@ spring:
           uri: lb://user-service
           predicates:
             - Path=/users/**
+          filters:
+            - StripPrefix=1
         - id: order-service
           uri: lb://order-service
           predicates:
             - Path=/orders/**
+          filters:
+            - StripPrefix=1
         - id: cart-service
           uri: lb://cart-service
           predicates:
             - Path=/carts/**
+          filters:
+            - StripPrefix=1
         - id: product-service
           uri: lb://product-service
           predicates:
@@ -30,6 +36,8 @@ management:
       exposure:
         include: "*"
   endpoint:
+    gateway:
+      enabled: true
     health:
       show-details: always
       show-components: always
